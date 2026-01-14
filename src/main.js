@@ -1,6 +1,7 @@
 import "./style.css";
 import { MeteoService } from "./meteo-service.js";
-import { Chart, LineController, CategoryScale, LinearScale, PointElement, LineElement} from "chart.js";
+import { Chart, LineController, CategoryScale, LinearScale, PointElement, LineElement, TimeScale} from "chart.js";
+import 'chartjs-adapter-moment';
 
 const service = new MeteoService();
 
@@ -19,6 +20,7 @@ function displayMeteo(meteoData) {
     const container = document.getElementById('app');
     container.innerHTML = "";
 
+    console.log("meteo data", meteoData);
 
     for (const data of meteoData) {
 
@@ -36,9 +38,10 @@ function displayMeteo(meteoData) {
         spanTemp.innerHTML = data.temperature;
         card.appendChild(spanTemp);
 
-        const spanCode = document.createElement('span');
-        spanCode.innerHTML = data.code;
-        card.appendChild(spanCode);
+        const imgCode = document.createElement('img');
+        imgCode.src = "/public/" + data.code + "d.png";
+        imgCode.style.backgroundColor = "lightblue";
+        card.appendChild(imgCode);
 
         const spanWind = document.createElement('span');
         spanWind.innerHTML = data.wind;
@@ -60,20 +63,21 @@ function getTemperaturePoints(meteoData) {
             y: data.temperature
         };
         points.push(point);
+        
     }
-
 
     return points;
 }
 
 function getRainPoints(meteoData) {
     return meteoData.map(data => {
-        return {x: data.time, y:data.rain}
+        return {x: data.time, y: data.rain};
     });
+    
 }
 
 function getWindPoints(meteoData) {
-    return meteoData.map(data => ({x: data.time, y:data.wind}));
+    return meteoData.map(data => ({ x: data.time, y: data.wind }));
 }
 
 function testChart(canvasId, dataPoints) {
@@ -84,7 +88,7 @@ function testChart(canvasId, dataPoints) {
     //{x:"2026-01-13T01:00", y:8},
     //{x:"2026-01-13T02:00", y:7},...]
 
-    Chart.register(LineController, CategoryScale, LinearScale, PointElement, LineElement);
+    Chart.register(LineController, CategoryScale, LinearScale, PointElement, LineElement, TimeScale);
 
     const labels = []
 
@@ -102,13 +106,11 @@ function testChart(canvasId, dataPoints) {
     const config = {
         type: 'line',
         data: data,
-        options: {
+            options: {
         scales: {
             x: {
                 type: 'time',
-                time: {
-                    unit: 'month'
-                }
+                
             }
         }
     }
@@ -119,3 +121,4 @@ function testChart(canvasId, dataPoints) {
     new Chart(canvas, config)
 
 }
+
