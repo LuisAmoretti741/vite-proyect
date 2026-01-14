@@ -1,4 +1,140 @@
-*{
-  border: 1px solid red;
+* {
   box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.card-header {
+  position: relative;
+  font-weight: bold;
+  cursor: pointer;
+  width: fit-content;
+}
+
+/* TOOLTIP */
+.tooltip {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: #333;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-5px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+/* FRECCINA */
+.tooltip::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 10px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent #333 transparent;
+}
+
+/* MOSTRA AL PASSAGGIO */
+.card-header:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+body {
+  margin: 0;
+  background: #fff;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 2px solid #000;
+  padding: 40px;
+  text-align: center;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* TABS */
+.tabs {
+  margin-bottom: 10px;
+}
+
+.tab {
+  border: 1px solid #000;
+  padding: 5px 10px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #eee;
+}
+
+/* DAY CARDS (contenuto di #app) */
+.days-list .card {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.card-header {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.card-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-box {
+  border: 1px solid #000;
+  padding: 5px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.data-box {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #000;
+}
+
+/* CHART */
+.chart-section {
+  border: 1px solid #000;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+.chart-wrapper {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+/* EXTRA */
+.extra-section {
+  border: 1px solid #000;
+  height: 200px;
+  margin-top: 20px;
+}
+
+/* FOOTER */
+.footer {
+  border-top: 2px solid #000;
+  padding: 20px;
+  text-align: center;
 }

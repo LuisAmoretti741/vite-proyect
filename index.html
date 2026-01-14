@@ -1,23 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-project</title>
-    <!-- <link rel="stylesheet" href="./src/style.css" /> -->
+    <title>Super Meteo Genova</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
+
   <body>
-    <header>
+
+    <!-- HEADER -->
+    <header class="header">
       <h1>SUPER METEO GENOVA</h1>
     </header>
-    <div style="width: 800px;"><canvas id="temperature-chart"></canvas></div>
-    <div style="width: 800px;"><canvas id="rain-chart"></canvas></div>
-    <div style="width: 800px;"><canvas id="wind-chart"></canvas></div>
-    <div id="app"></div>
-    <footer>
-      <p>CopyRight 2024 Super Meteo Genova</p>
+
+    <main class="container">
+
+      <!-- SEZIONE GIORNI / OGGI -->
+      <section class="days-section">
+
+        <!-- QUI JS INSERIRÀ LE CARD -->
+        <div id="app" class="days-list"></div>
+
+      </section>
+
+      <!-- SEZIONE GRAFICO -->
+      <section class="chart-section">
+        <h2>Titolo</h2>
+
+        <div class="chart-wrapper">
+          <canvas id="temperature-chart"></canvas>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="rain-chart"></canvas>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="wind-chart"></canvas>
+        </div>
+
+      </section>
+
+      <!-- SEZIONE FINALE -->
+      <section class="extra-section"></section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>© 2024 Super Meteo Genova</p>
     </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

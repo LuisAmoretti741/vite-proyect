@@ -25,29 +25,29 @@ function displayMeteo(meteoData) {
     for (const data of meteoData) {
 
         const card = document.createElement('div');
+        card.classList.add('card');
 
-        const spanTime = document.createElement('span');
-        spanTime.innerHTML = data.time;
-        card.appendChild(spanTime);
+        const header = document.createElement("div");
+        header.classList.add("card-header");
+        header.textContent = data.time;
 
-        const spanRain = document.createElement('span');
-        spanRain.innerHTML = data.rain;
-        card.appendChild(spanRain);
-
-        const spanTemp = document.createElement('span');
-        spanTemp.innerHTML = data.temperature;
-        card.appendChild(spanTemp);
+        const tooltip = document.createElement("div");
+        tooltip.classList.add("tooltip");
+        tooltip.innerHTML = `
+            <strong>Meteo</strong><br>
+            🌡 ${data.temperature} °C<br>
+            🌧 ${data.rain} mm<br>
+            💨 ${data.wind} km/h
+        `;
 
         const imgCode = document.createElement('img');
         imgCode.src = "/public/" + data.code + "d.png";
         imgCode.style.backgroundColor = "lightblue";
-        card.appendChild(imgCode);
-
-        const spanWind = document.createElement('span');
-        spanWind.innerHTML = data.wind;
-        card.appendChild(spanWind);
 
         container.appendChild(card);
+        card.appendChild(imgCode);
+        header.appendChild(tooltip);
+        card.appendChild(header);
     }
 
 }
@@ -83,10 +83,6 @@ function getWindPoints(meteoData) {
 function testChart(canvasId, dataPoints) {
 
     console.log("data points", dataPoints);
-
-    //[{x:"2026-01-13T00:00", y:9},
-    //{x:"2026-01-13T01:00", y:8},
-    //{x:"2026-01-13T02:00", y:7},...]
 
     Chart.register(LineController, CategoryScale, LinearScale, PointElement, LineElement, TimeScale);
 
